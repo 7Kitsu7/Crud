@@ -1,0 +1,52 @@
+.form-container {
+  padding: 16px;
+}
+
+ion-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  margin-bottom: 16px;
+  
+  &.item-has-focus {
+    --highlight-background: var(--ion-color-primary);
+  }
+}
+
+ion-label[position="stacked"] {
+  font-weight: 600;
+  color: var(--ion-color-dark);
+  margin-bottom: 8px;
+}
+
+ion-input {
+  --padding-start: 12px;
+  --padding-end: 12px;
+  border: 1px solid var(--ion-color-medium-shade);
+  border-radius: 8px;
+  margin-top: 8px;
+  
+  &.ion-touched.ion-invalid {
+    border-color: var(--ion-color-danger);
+  }
+  
+  &.ion-touched.ion-valid {
+    border-color: var(--ion-color-success);
+  }
+}
+
+.error-message {
+  font-size: 12px;
+  margin-top: 4px;
+  margin-left: 4px;
+}
+
+.button-group {
+  margin-top: 24px;
+  
+  ion-button {
+    margin-bottom: 12px;
+    --border-radius: 8px;
+    height: 48px;
+    font-weight: 600;
+  }
+}

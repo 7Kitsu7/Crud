@@ -1,0 +1,73 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ isEditMode ? 'Editar Producto' : 'Agregar Producto' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancelar()">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="productoForm" (ngSubmit)="guardarProducto()">
+    <ion-list>
+      <!-- Descripción -->
+      <ion-item>
+        <ion-label position="stacked">Descripción *</ion-label>
+        <ion-input formControlName="descripcion" type="text" placeholder="Ingrese descripción"></ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="productoForm.get('descripcion')?.invalid && productoForm.get('descripcion')?.touched">
+        <small>La descripción es requerida</small>
+      </ion-text>
+
+      <!-- Categoría -->
+      <ion-item>
+        <ion-label position="stacked">Categoría *</ion-label>
+        <ion-select formControlName="idcategoria" placeholder="Seleccione categoría">
+          <ion-select-option *ngFor="let categoria of categorias" [value]="categoria.idcategoria">
+            {{ categoria.descripcion }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-text color="danger" *ngIf="productoForm.get('idcategoria')?.invalid && productoForm.get('idcategoria')?.touched">
+        <small>La categoría es requerida</small>
+      </ion-text>
+
+      <!-- Precio -->
+      <ion-item>
+        <ion-label position="stacked">Precio *</ion-label>
+        <ion-input formControlName="precio" type="number" placeholder="0.00"></ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="productoForm.get('precio')?.invalid && productoForm.get('precio')?.touched">
+        <small>El precio es requerido y debe ser mayor a 0</small>
+      </ion-text>
+
+      <!-- Cantidad -->
+      <ion-item>
+        <ion-label position="stacked">Cantidad *</ion-label>
+        <ion-input formControlName="cantidad" type="number" placeholder="0"></ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="productoForm.get('cantidad')?.invalid && productoForm.get('cantidad')?.touched">
+        <small>La cantidad es requerida y debe ser mayor a 0</small>
+      </ion-text>
+    </ion-list>
+
+    <ion-button 
+      type="submit" 
+      expand="block" 
+      [disabled]="!productoForm.valid"
+      class="ion-margin">
+      <ion-icon slot="start" name="save"></ion-icon>
+      {{ isEditMode ? 'Actualizar Producto' : 'Guardar Producto' }}
+    </ion-button>
+
+    <ion-button 
+      type="button" 
+      expand="block" 
+      color="medium" 
+      (click)="cancelar()"
+      class="ion-margin">
+      <ion-icon slot="start" name="close"></ion-icon>
+      Cancelar
+    </ion-button>
+  </form>
+</ion-content>

@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Gestión de Categorías</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="Agregar()">
+        <ion-icon slot="icon-only" name="add"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-item *ngFor="let categoria of categorias" class="categoria-item">
+      <ion-label>
+        <h2>{{ categoria.descripcion }}</h2>
+        <p>Estado: {{ categoria.estado === 1 ? 'Activo' : 'Inactivo' }}</p>
+      </ion-label>
+      <ion-buttons slot="end">
+        <ion-button (click)="Editar(categoria)" color="primary">
+          <ion-icon slot="icon-only" name="create"></ion-icon>
+        </ion-button>
+        <ion-button (click)="Eliminar(categoria)" color="danger">
+          <ion-icon slot="icon-only" name="trash"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-item>
+  </ion-list>
+
+  <div *ngIf="categorias.length === 0" class="empty-state">
+    <ion-icon name="folder-open"></ion-icon>
+    <p>No hay categorías registradas</p>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="Agregar()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

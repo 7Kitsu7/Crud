@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ isEditMode ? 'Editar Categoría' : 'Agregar Categoría' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancelar()">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="categoriaForm" (ngSubmit)="guardarCategoria()" class="form-container">
+    <ion-list>
+      <!-- Descripción -->
+      <ion-item>
+        <ion-label position="stacked">Descripción *</ion-label>
+        <ion-input formControlName="descripcion" type="text" placeholder="Ingrese descripción de la categoría"></ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="categoriaForm.get('descripcion')?.invalid && categoriaForm.get('descripcion')?.touched">
+        <small>La descripción es requerida</small>
+      </ion-text>
+    </ion-list>
+
+    <div class="button-group">
+      <ion-button 
+        type="submit" 
+        expand="block" 
+        [disabled]="!categoriaForm.valid"
+        class="ion-margin">
+        <ion-icon slot="start" name="save"></ion-icon>
+        {{ isEditMode ? 'Actualizar Categoría' : 'Guardar Categoría' }}
+      </ion-button>
+
+      <ion-button 
+        type="button" 
+        expand="block" 
+        color="medium" 
+        (click)="cancelar()"
+        class="ion-margin">
+        <ion-icon slot="start" name="close"></ion-icon>
+        Cancelar
+      </ion-button>
+    </div>
+  </form>
+</ion-content>
